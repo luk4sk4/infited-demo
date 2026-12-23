@@ -1,0 +1,250 @@
+{
+ "day": "2026-12-24",
+ "title": "Capstan: la fricción de una cuerda enrollada",
+ "question": "¿Por qué tres vueltas de cuerda en un poste frenan un barco con una mano?",
+ "why": "A tu dedo robótico aún le falta la transmisión. Si usas tendones por vaina o polea, esta ecuación dice cuánta fuerza del servo se pierde en cada curva.",
+ "topic": "Ingeniería",
+ "warnings": [],
+ "guess": {
+  "prompt": "Enrollas una cuerda tres vueltas en un poste de acero, con un coeficiente de rozamiento de 0,25, y sujetas un extremo con cien newton. ¿Qué carga aguanta el otro extremo antes de resbalar?",
+  "options": [
+   "Unos 300 newton, porque cada vuelta suma más o menos lo mismo",
+   "Unos 1.100 newton, un factor de once",
+   "Unos 11.100 newton, un factor de ciento once"
+  ],
+  "answer": 2,
+  "reveal": "La fricción se acumula en cada tramo de arco sobre la tensión que ya hay, así que el factor es la exponencial del coeficiente por el ángulo total. Tres vueltas son unos 18,85 radianes, y da ciento once."
+ },
+ "beats": [
+  {
+   "title": "Un barco y una mano",
+   "turns": [
+    {
+     "speaker": 1,
+     "text": "No me cuadra. Un barco de miles de toneladas, y un marinero lo para con una mano. ¿De dónde sale esa fuerza?"
+    },
+    {
+     "speaker": 0,
+     "text": "No sale de la mano. Sale de la cuerda rozando contra el poste. Cuantas más vueltas, más agarra."
+    }
+   ]
+  },
+  {
+   "title": "Una rodaja de cuerda",
+   "turns": [
+    {
+     "speaker": 0,
+     "text": "Mira una rodaja minúscula. La cuerda aprieta el poste, el poste empuja de vuelta y eso genera rozamiento. Ese rozamiento ayuda a la mano."
+    },
+    {
+     "speaker": 1,
+     "text": "Vale, ¿y por qué crece tan rápido?"
+    }
+   ]
+  },
+  {
+   "title": "Vueltas contra fuerza",
+   "turns": [
+    {
+     "speaker": 0,
+     "text": "Con rozamiento de un cuarto, media vuelta multiplica por poco más de dos. Una vuelta, casi cinco. Tres vueltas, ciento once."
+    },
+    {
+     "speaker": 1,
+     "text": "O sea, cien newton de la mano frenan más de once mil. ¿Y con cinco vueltas?"
+    }
+   ]
+  },
+  {
+   "title": "El radio no importa",
+   "turns": [
+    {
+     "speaker": 1,
+     "text": "Entonces, ¿un poste más grueso agarra más?"
+    },
+    {
+     "speaker": 0,
+     "text": "No. El factor solo depende del ángulo total y del rozamiento. Un lápiz y un bolardo dan lo mismo con las mismas vueltas."
+    }
+   ]
+  },
+  {
+   "title": "El tendón pierde fuerza",
+   "turns": [
+    {
+     "speaker": 0,
+     "text": "En un dedo robótico pasa lo mismo, pero al revés. El servo tira fuerte y cada curva de la vaina se queda con una parte."
+    },
+    {
+     "speaker": 1,
+     "text": "Con tres curvas de noventa grados y un cuarto de rozamiento, llega menos de un tercio. Y con poleas, ¿cambia?"
+    }
+   ]
+  }
+ ],
+ "body": [
+  {
+   "heading": "De dónde sale la exponencial",
+   "text": "La ecuación sale de una rodaja de cuerda que abarca un ángulo pequeño. Según Wolfram MathWorld y la visualización interactiva, la fuerza normal de esa rodaja vale la tensión por el ángulo, y el rozamiento añade el coeficiente por esa normal. Al integrar, la tensión de carga es la de sujeción multiplicada por e elevado al coeficiente por el ángulo total en radianes. El radio del cilindro no aparece. Con coeficiente 0,25 salen estos factores: media vuelta 2,19, una vuelta 4,81, dos 23,1, tres 111, cinco 2.570. Cien newton de sujeción, con tres vueltas, retienen unos 11.100 newton.",
+   "citations": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "heading": "Lo mismo, visto desde el tendón",
+   "text": "En un tendón con vaina el servo tira de un extremo y el dedo recibe lo que sobrevive: la fuerza del servo dividida por la exponencial. Un artículo de 2008 sobre un robot con vaina formula la transmisión en función de la curvatura total y del coeficiente de rozamiento, así que los tramos rectos no cuentan. Un ejemplo mío con valores supuestos: coeficiente 0,25 y tres curvas de noventa grados suman 4,71 radianes. El factor es 3,25 y al dedo llega alrededor del 31 % de la fuerza. Si reduces el coeficiente o el ángulo total, ganas mucho.",
+   "citations": [
+    4,
+    1,
+    2
+   ]
+  },
+  {
+   "heading": "Dónde deja de valer",
+   "text": "La fórmula supone una cuerda sin rigidez. Un estudio de 1981 vio que, con un cilindro pequeño y poca tensión de retención, la rigidez a flexión del cable reduce la eficacia. Un trabajo de 2010 sobre amplificadores mecánicos concluyó que la ecuación era solo una estimación aproximada. El artículo de 2023 señala que el modelo solo considera coeficiente y ángulo, y su modelo, que añade área de contacto y adhesión, reduce el error entre un 45 % y un 95 %. Además, la transmisión por vaina solo coincide con la fórmula si la fuerza de entrada cambia despacio.",
+   "citations": [
+    5,
+    6,
+    7,
+    4
+   ]
+  }
+ ],
+ "bridge": "A tu dedo robótico aún le falta la transmisión: suma el ángulo total de las curvas por las que pasaría el tendón y calcula la pérdida con un coeficiente de prueba. Después tira de un tendón real con un dinamómetro en cada extremo y compara con la fórmula.",
+ "papers": [
+  {
+   "id": 1659,
+   "title": "The Design of a Tendon-Sheath-Driven Robot",
+   "year": 2008,
+   "label": "Fuxiang y Xingsong 2008",
+   "doi": "10.1109/mmvip.2008.4749547",
+   "citation_count": 29,
+   "venue": "International Conference on Mechatronics and Machine Vision in Practice (M2VIP)",
+   "authors": "Tian Fuxiang, Wang Xingsong",
+   "url": "https://doi.org/10.1109/mmvip.2008.4749547",
+   "summary": "Formula la transmisión de fuerza de un tendón dentro de una vaina de forma arbitraria a partir de la curvatura total y el rozamiento, y construye un robot con ella.",
+   "why": "Es el puente directo entre la ecuación de la cuerda y tu decisión de tendón por vaina, y avisa de que solo vale si la fuerza cambia despacio.",
+   "quote": "By considering static balance of a differential tendon element with Coulomb friction, the transmission characteristics were formulated in terms of total curvature and friction coefficient"
+  },
+  {
+   "id": 1669,
+   "title": "Development and Evaluation of a Friction Model for Tendon-Driven Soft Robotic Devices",
+   "year": 2023,
+   "label": "Daemi et al. 2023",
+   "doi": "10.1109/tmrb.2023.3268755",
+   "citation_count": 15,
+   "venue": "IEEE Transactions on Medical Robotics and Bionics",
+   "authors": "Parisa Daemi, Yue Zhou, Michael D. Naish, Aaron David Price et al.",
+   "url": "https://doi.org/10.1109/tmrb.2023.3268755",
+   "summary": "Propone un modelo de fricción para tendones y vainas que añade el contacto y la adhesión, y lo compara con la fórmula clásica.",
+   "why": "Te dice cuánto te puedes equivocar si calculas solo con el coeficiente y el ángulo.",
+   "quote": "The results demonstrate that the error is reduced between 45% and 95% depending on the tendon angle and the sheath curvature"
+  },
+  {
+   "id": 1661,
+   "title": "The Reduction of Capstan Effectiveness by Cable Bending Resistance",
+   "year": 1981,
+   "label": "Shashaty 1981",
+   "doi": "10.1115/1.3184491",
+   "citation_count": 4,
+   "venue": "Journal of Engineering for Industry",
+   "authors": "A. J. Shashaty",
+   "url": "https://doi.org/10.1115/1.3184491",
+   "summary": "Calcula cuándo la rigidez de un cable impide que se ajuste a un cilindro pequeño y deja de valer la fórmula simple.",
+   "why": "Los dedos robóticos tienen curvas cerradas y tendones poco tensados, que es justo el caso en que falla.",
+   "quote": "However, when the capstan is small and the back tension is low, the bending resistance of the cable reduces its conformity to the capstan, and thereby reduces the effectiveness of the capstan"
+  }
+ ],
+ "cards": [
+  {
+   "q": "¿Qué dice la ecuación del cabrestante?",
+   "a": "La tensión de carga es la de sujeción por e elevado al coeficiente de rozamiento por el ángulo total de enrollado, en radianes."
+  },
+  {
+   "q": "¿Influye el radio del cilindro en el factor de fuerza?",
+   "a": "No. Solo cuentan el ángulo total y el coeficiente de rozamiento."
+  },
+  {
+   "q": "¿Cómo se aplica a un tendón por vaina?",
+   "a": "Cada curva resta fuerza: al dedo llega la del servo dividida por la exponencial del coeficiente por la curvatura total. Conviene reducir el ángulo o el rozamiento."
+  }
+ ],
+ "next": "Si el cilindro gira en el sentido del tirón, la fricción ayuda en lugar de frenar: ¿se puede usar eso como amplificador de fuerza en un dedo robótico sin perder control?",
+ "sources": [
+  {
+   "title": "Capstan equation - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Capstan_equation",
+   "kind": "web"
+  },
+  {
+   "title": "Capstan Equation — Exponential Rope Friction & Wrap Angle ...",
+   "url": "https://unseel.com/engineering/capstan-equation",
+   "kind": "web"
+  },
+  {
+   "title": "Capstan Equation -- from Wolfram MathWorld",
+   "url": "https://mathworld.wolfram.com/CapstanEquation.html",
+   "kind": "web"
+  },
+  {
+   "title": "The Design of a Tendon-Sheath-Driven Robot",
+   "url": "https://doi.org/10.1109/mmvip.2008.4749547",
+   "kind": "paper"
+  },
+  {
+   "title": "The Reduction of Capstan Effectiveness by Cable Bending Resistance",
+   "url": "https://doi.org/10.1115/1.3184491",
+   "kind": "paper"
+  },
+  {
+   "title": "Investigation of Capstan Friction and its Potential Use as a Mechanical Amplifier",
+   "url": "http://rave.ohiolink.edu/etdc/view?acc_num=ohiou1275950107",
+   "kind": "paper"
+  },
+  {
+   "title": "Development and Evaluation of a Friction Model for Tendon-Driven Soft Robotic Devices",
+   "url": "https://doi.org/10.1109/tmrb.2023.3268755",
+   "kind": "paper"
+  }
+ ],
+ "has_scene": true,
+ "seconds": [
+  {
+   "length": 13.69,
+   "starts": [
+    0.0,
+    7.08
+   ]
+  },
+  {
+   "length": 11.73,
+   "starts": [
+    0.0,
+    9.12
+   ]
+  },
+  {
+   "length": 13.39,
+   "starts": [
+    0.0,
+    8.46
+   ]
+  },
+  {
+   "length": 11.01,
+   "starts": [
+    0.0,
+    2.98
+   ]
+  },
+  {
+   "length": 13.52,
+   "starts": [
+    0.0,
+    7.18
+   ]
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+name: Pruebas y demo
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # El instalador de una línea, en un Windows sin nada de Infited y con el código de este commit. Después, las pruebas.
+  instalar:
+    runs-on: windows-latest
+    env:
+      INFITED_NO_START: '1'
+      INFITED_DIR: ${{ github.workspace }}\instalado
+      INFITED_ZIP: https://github.com/${{ github.repository }}/archive/${{ github.sha }}.zip
+      RAW: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
+    steps:
+      - shell: powershell
+        run: irm "$env:RAW/install.ps1" | iex
+      - name: Pruebas
+        shell: powershell
+        working-directory: instalado
+        run: .venv\Scripts\python.exe -m unittest test_app test_daily
+      - name: Arranca y contesta
+        shell: powershell
+        working-directory: instalado
+        run: |
+          $p = Start-Process .venv\Scripts\python.exe infited.py -PassThru -NoNewWindow
+          foreach ($i in 1..40) {
+            Start-Sleep 2
+            try { if ((Invoke-WebRequest http://127.0.0.1:8791/hoy -UseBasicParsing).Content -match 'infited') { exit 0 } } catch {}
+          }
+          exit 1
+
+  build:
+    runs-on: ubuntu-latest
+    env:
+      BASE: /${{ github.event.repository.name }}
+      CHANNEL: chrome
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install "playwright>=1.50,<2"
+      - run: python demo/build.py
+      - run: python -m unittest demo/test_demo.py
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: demo/dist
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

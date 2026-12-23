@@ -1,0 +1,11 @@
+services:
+  searxng:
+    image: ghcr.io/searxng/searxng:2026.11.11-248b8ffc0
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      SEARXNG_SECRET: "${SEARXNG_SECRET:?Define SEARXNG_SECRET before starting SearXNG}"
+      SEARXNG_BASE_URL: http://127.0.0.1:8080/
+      FORCE_OWNERSHIP: "false"
+    volumes:
+      - ./searxng/settings.yml:/etc/searxng/settings.yml:ro

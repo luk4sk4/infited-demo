@@ -1,0 +1,235 @@
+{
+ "day": "2026-12-23",
+ "title": "Subactuación: un motor, tres falanges",
+ "question": "¿Cómo se adapta un dedo con un solo motor a un objeto que no ha visto?",
+ "why": "Estás diseñando un dedo robótico impreso en 3D y falta decidir la transmisión. La subactuación es lo que decide cuántos motores necesitas.",
+ "topic": "Ingeniería",
+ "warnings": [],
+ "guess": {
+  "prompt": "Un dedo de tres falanges, con un solo tendón y sin sensores, se cierra sobre un cilindro. ¿Qué decide qué falange se mueve primero?",
+  "options": [
+   "El controlador, que lee el contacto de cada falange y reparte la fuerza",
+   "La rigidez del muelle de cada articulación y el radio de su polea",
+   "La posición: la falange de la punta siempre se cierra la primera"
+  ],
+  "answer": 1,
+  "reveal": "No hay controlador ni sensores por falange. El modelo de Figueroa et al. (2026) explica el orden de cierre por la distribución de rigidez, la inercia y la geometría de la transmisión. La falange que antes toca el objeto se detiene y el tendón sigue tirando de las demás."
+ },
+ "beats": [
+  {
+   "title": "Un tendón, tres falanges",
+   "turns": [
+    {
+     "speaker": 0,
+     "text": "Este dedo tiene tres articulaciones y un solo motor. Si tiras del tendón, ¿cuál de las tres crees que se mueve primero?"
+    },
+    {
+     "speaker": 1,
+     "text": "A ojo diría que todas a la vez, porque el hilo es el mismo. Pero entonces el dedo no podría agarrar nada con forma rara."
+    }
+   ]
+  },
+  {
+   "title": "Gana la más blanda",
+   "turns": [
+    {
+     "speaker": 0,
+     "text": "Cada articulación se mueve según lo que cuesta girarla: el muelle, la inercia y el brazo de palanca que le da la polea. Primero cede la que menos resiste."
+    },
+    {
+     "speaker": 1,
+     "text": "O sea que el orden de cierre lo eliges tú cuando diseñas el dedo, no cuando lo controlas."
+    }
+   ]
+  },
+  {
+   "title": "El contacto la frena",
+   "turns": [
+    {
+     "speaker": 0,
+     "text": "Cuando una falange toca el objeto, deja de girar. La tensión del tendón no desaparece y pasa a mover la siguiente."
+    },
+    {
+     "speaker": 1,
+     "text": "Así el dedo va rodeando el cilindro sin saber dónde está. Cada falange se para cuando encuentra algo."
+    }
+   ]
+  },
+  {
+   "title": "Mueve el punto de contacto",
+   "turns": [
+    {
+     "speaker": 0,
+     "text": "Si el objeto es pequeño o toca en un sitio raro, puede faltar el contacto de alguna falange. Entonces el dedo queda en equilibrio con menos apoyos, o no queda."
+    },
+    {
+     "speaker": 1,
+     "text": "¿Y qué pasa con el objeto? ¿Se escapa?"
+    }
+   ]
+  },
+  {
+   "title": "Cambia muelles y poleas",
+   "turns": [
+    {
+     "speaker": 0,
+     "text": "Lo que te queda es un reparto de fuerzas que depende de la rigidez y del radio de cada polea. Con una barra en vez del tendón, el reparto cambia otra vez."
+    },
+    {
+     "speaker": 1,
+     "text": "Entonces el dedo no necesita saber la forma del objeto. Lo decide la geometría del dedo."
+    }
+   ]
+  }
+ ],
+ "body": [
+  {
+   "heading": "Qué fija el orden de cierre",
+   "text": "Con un solo tendón, cada articulación se mueve según lo que cuesta girarla. El modelo de Figueroa et al. (2026) lo describe así: el movimiento de las articulaciones sale de la distribución de rigidez, la inercia y la geometría del tendón. Modela cada articulación pasiva como un sistema de segundo orden y con ese modelo predice la secuencia de cierre. En sus ensayos con tensión constante, las articulaciones llegan al equilibrio en tiempos distintos y el cierre resulta progresivo. El dedo, impreso con PLA reforzado con fibra de carbono y TPU, se adapta sin control individual de cada articulación.",
+   "citations": [
+    1
+   ]
+  },
+  {
+   "heading": "Cuando falta un contacto",
+   "text": "En un dedo de tres falanges hacen falta normalmente tres contactos, uno por falange, para dejarlo estático. Birglen y Gosselin (2005) estudian qué pasa cuando alguno falta por la transmisión o por el tamaño y la posición del objeto, y hablan de un equilibrio con contactos ausentes. Si una fuerza de contacto no aparece o sale negativa, el objeto puede salir despedido cuando no se alcanza ninguna configuración de equilibrio. También comparan transmisiones de barras y de tendón con poleas. El abstract no da valores de rigidez ni de radio para empezar a diseñar.",
+   "citations": [
+    2
+   ]
+  },
+  {
+   "heading": "Cuántos motores y qué sabes del agarre",
+   "text": "La subactuación reduce motores. Una revisión de manos subactuadas describe una mano con un motor y ningún sensor que elige por sí sola entre agarre de precisión y de potencia. El coste es que no sabes lo que pasa dentro: según un trabajo sobre estimación del agarre, el movimiento interdependiente de las articulaciones dificulta saber cuándo hay contacto o qué ángulo tiene cada una sin añadir sensores. Ese trabajo lo resuelve con actuadores elásticos en serie que miden la propiocepción del tendón. Un diseño con engranajes en serie propone otra vía: acoplar las articulaciones con engranajes, de modo que el movimiento conjunto lo fije la cinemática y no el equilibrio de los muelles.",
+   "citations": [
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "bridge": "Para tu dedo robótico, al que le falta la transmisión, parametriza en el CAD el radio de cada polea y la rigidez de cada articulación. Imprime la versión de tendón con una articulación en TPU y comprueba si el orden de cierre coincide con el que has previsto.",
+ "papers": [
+  {
+   "id": 1601,
+   "title": "Underactuated Robotic Finger: Dynamic Modeling and Experimental Validation of Passive Adaptive Grasping",
+   "year": 2026,
+   "label": "Figueroa et al. 2026",
+   "doi": "10.18687/laccei2026.1.1.2586",
+   "citation_count": 0,
+   "venue": "LACCEI International Multi-Conference for Engineering, Education and Technology (LACCEI)",
+   "authors": "Alexis Figueroa, Dayana Mishell Villeda, Julio Valentin Fajardo, Manuel Cardona et al.",
+   "url": "https://doi.org/10.18687/laccei2026.1.1.2586",
+   "summary": "Modela un dedo de tendón con un solo actuador y predice el orden de cierre a partir de la rigidez, la inercia y la geometría de la transmisión.",
+   "why": "Es lo más cercano a lo que vas a decidir en tu dedo: qué rigidez y qué poleas dan qué secuencia de cierre, y lo contrasta con un dedo impreso.",
+   "quote": "The mechanism is actuated by a single input force while joint motion emerges from the interaction between stiffness distribution, inertia, and tendon transmission geometry"
+  },
+  {
+   "id": 1570,
+   "title": "Geometric Design of Three‐Phalanx Underactuated Fingers",
+   "year": 2005,
+   "label": "Birglen y Gosselin 2005",
+   "doi": "10.1115/1.2159029",
+   "citation_count": 103,
+   "venue": "Journal of Mechanical Design",
+   "authors": "Lionel Birglen, Clément Gosselin",
+   "url": "https://doi.org/10.1115/1.2159029",
+   "summary": "Analiza la estabilidad del agarre en dedos de tres falanges con barras o con tendón y poleas, incluidos los casos en que falta algún contacto.",
+   "why": "Te dice dónde falla el dedo: tamaños y posiciones de objeto en los que el agarre no se sostiene.",
+   "quote": "The fact that some contact forces do not appear or are negative, can lead in some cases to the ejection of the object from the hand, when no equilibrium configuration is achieved"
+  },
+  {
+   "id": 1580,
+   "title": "Design of a robotic finger using series gear chain mechanisms",
+   "year": 2014,
+   "label": "Mishima y Ozawa 2014",
+   "doi": "10.1109/iros.2014.6942961",
+   "citation_count": 17,
+   "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "authors": "Yuuki Mishima, Ryuta Ozawa",
+   "url": "https://doi.org/10.1109/iros.2014.6942961",
+   "summary": "Diseña un dedo subactuado con cadena de engranajes y un muelle, que acopla las articulaciones por cinemática.",
+   "why": "Es una alternativa al tendón con muelles: el movimiento conjunto lo fija la cinemática y el motor sirve para aumentar la fuerza de agarre.",
+   "quote": "The connected motion is realized by kinematic constraints of the joints instead of the static equilibrium of joint elastic elements that are frequently adopted in underactuated mechanisms"
+  }
+ ],
+ "cards": [
+  {
+   "q": "¿Qué determina qué falange se cierra primero en un dedo subactuado de tendón?",
+   "a": "La distribución de rigidez, la inercia y la geometría del tendón y las poleas. Primero se mueve la articulación que menos resiste."
+  },
+  {
+   "q": "¿Qué pasa cuando una falange toca el objeto?",
+   "a": "Se detiene y el tendón sigue tirando de las falanges que aún no han tocado, de modo que el dedo envuelve el objeto sin sensores."
+  },
+  {
+   "q": "¿Qué riesgo hay si falta el contacto de alguna falange?",
+   "a": "Que alguna fuerza de contacto no aparezca o sea negativa. Si no hay equilibrio, el objeto puede salir despedido de la mano."
+  }
+ ],
+ "next": "¿Cuánto cambian el orden de cierre y la fuerza en cada punto de contacto si pasas de tendón con poleas a barras de acoplamiento, con las mismas rigideces?",
+ "sources": [
+  {
+   "title": "Underactuated Robotic Finger: Dynamic Modeling and Experimental Validation of Passive Adaptive Grasping",
+   "url": "https://doi.org/10.18687/laccei2026.1.1.2586",
+   "kind": "paper"
+  },
+  {
+   "title": "Geometric Design of Three‐Phalanx Underactuated Fingers",
+   "url": "https://doi.org/10.1115/1.2159029",
+   "kind": "paper"
+  },
+  {
+   "title": "Underactuated hands: Fundamentals, performance analysis and design",
+   "url": "https://resolver.tudelft.nl/e6e4b937-08ef-48d7-b380-03eaa98fbca8",
+   "kind": "paper"
+  },
+  {
+   "title": "Underactuated Robotic Hand with Grasp State Estimation",
+   "url": "https://arxiv.org/html/2509.12969v2",
+   "kind": "web"
+  },
+  {
+   "title": "Design of a robotic finger using series gear chain mechanisms",
+   "url": "https://doi.org/10.1109/iros.2014.6942961",
+   "kind": "paper"
+  }
+ ],
+ "has_scene": true,
+ "seconds": [
+  {
+   "length": 14.7,
+   "starts": [
+    0.0,
+    7.6
+   ]
+  },
+  {
+   "length": 14.81,
+   "starts": [
+    0.0,
+    9.72
+   ]
+  },
+  {
+   "length": 13.05,
+   "starts": [
+    0.0,
+    7.18
+   ]
+  },
+  {
+   "length": 12.84,
+   "starts": [
+    0.0,
+    10.38
+   ]
+  },
+  {
+   "length": 14.67,
+   "starts": [
+    0.0,
+    9.72
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+[
+ {
+  "answer": "Una paloma mensajera vuelve a casa combinando una capacidad de orientación innata, heredada de la paloma bravía, con la experiencia: en trayectos cortos y conocidos se guía sobre todo por puntos de referencia visuales lejanos, como las cimas de las montañas. [1] [2]\n\nSegún el estudio con palomas entrenadas soltadas desde una avioneta sobre una capa de niebla, cuando la niebla ocultaba todos los puntos de referencia las aves se orientaron mal, volaron en trayectorias tortuosas, descendieron atravesando la niebla y avanzaron solo un 0,1 % de la distancia hacia casa. Después esperaron a tener señales solares para continuar. Cuando las cimas alpinas eran visibles, mantuvieron una orientación firme hacia casa y recorrieron el 96 % de la distancia, un resultado similar al de los controles soltados a nivel del suelo. Por encima de la niebla no podían usar mapas locales ni señales olfativas, y los resultados indican que las señales magnéticas no bastaron. [1]\n\nLos límites son claros. Ese estudio es un resumen, no el texto completo, y solo demuestra el caso de aves experimentadas en distancias cortas (unos 15 km). Otra fuente atribuye el instinto de regreso a la magnetorrecepción, pero el experimento anterior no halló que los indicios magnéticos permitieran un regreso eficaz en esas condiciones. Las fuentes no explican cómo funciona la navegación en trayectos largos. [1] [2]",
+  "audio": true,
+  "id": "377cc1bc-b4f2-450b-b837-90682e2c9a98",
+  "question": "¿Cómo sabe una paloma mensajera volver a casa?",
+  "related": [],
+  "sources": [
+   {
+    "evidence": "Abstract",
+    "kind": "Europe PMC",
+    "title": "Distant Landmarks Used for Navigation by Homing Pigeons.",
+    "url": "https://doi.org/10.3390/life16060933"
+   },
+   {
+    "evidence": "Introduction",
+    "kind": "Wikipedia",
+    "title": "Homing pigeon",
+    "url": "https://en.wikipedia.org/wiki/Homing_pigeon"
+   }
+  ],
+  "statuses": {
+   "Britannica": "nada",
+   "Crossref": "3 resultados",
+   "Encyclopedia.com": "nada",
+   "Europe PMC": "3 resultados",
+   "Web": "1 página leída",
+   "Wikipedia (EN)": "2 resultados",
+   "Wikipedia (ES)": "nada"
+  },
+  "title": "Cómo vuelve a casa una paloma mensajera"
+ },
+ {
+  "answer": "El hielo resbala porque en su superficie hay una capa fina líquida o similar a un líquido, que hace que el contacto sea mucho más móvil que sobre un sólido rígido. Según una investigación reciente de la Universidad del Sarre (septiembre de 2025), esa capa no se debe a la presión ni a la fricción, como se enseñaba desde hace casi dos siglos. [1] [2]\n\nSegún esa investigación, el mecanismo son las interacciones entre los dipolos moleculares del hielo y los de la superficie en contacto (la suela de un zapato o un esquí). Estas fuerzas eléctricas microscópicas desordenan la estructura cristalina del hielo y forman una fina capa líquida, incluso a temperaturas cercanas al cero absoluto. Otro artículo divulgativo atribuye la resbaladicidad a moléculas «extra» en la superficie. [2] [3]\n\nLas explicaciones antiguas fallan. La de la presión se basa en que el agua es más densa que el hielo, por lo que la presión baja el punto de fusión. Sin embargo, un investigador del Instituto Max Planck sostiene que haría falta una presión inalcanzable, ni siquiera con un elefante sobre tacones. La de la fricción tampoco sirve, porque el hielo resbala también cuando uno está quieto. Además, un físico de la Universidad de Ámsterdam duda de que una simple capa de agua explique el efecto. [1] [3]\n\nLos límites de la evidencia: solo tengo extractos truncados. Del trabajo de Saarland solo dispongo de un resumen divulgativo, no del artículo completo. Los extractos tampoco aclaran el papel exacto de la capa líquida frente a las «moléculas extra». Las demás fuentes tratan de superficies antihielo y no responden a la pregunta. [2] [3]",
+  "audio": true,
+  "id": "58562a02-b4f2-412d-bec2-94f5dbcf07e6",
+  "question": "¿Por qué el hielo resbala?",
+  "related": [],
+  "sources": [
+   {
+    "evidence": "Page text",
+    "kind": "Web",
+    "title": "Why Is Ice Slippery? - Physics Today",
+    "url": "https://physicstoday.aip.org/features/why-is-ice-slippery"
+   },
+   {
+    "evidence": "Page text",
+    "kind": "Web",
+    "title": "The real reason ice is slippery, revealed after 200 years",
+    "url": "https://www.sciencedaily.com/releases/2025/09/250912081323.htm"
+   },
+   {
+    "evidence": "Page text",
+    "kind": "Web",
+    "title": "Why Is Ice Slippery? - Live Science",
+    "url": "https://www.livescience.com/62621-why-is-ice-slippery.html"
+   }
+  ],
+  "statuses": {
+   "Britannica": "0 páginas leídas",
+   "Crossref": "3 resultados",
+   "Encyclopedia.com": "2 páginas leídas",
+   "Europe PMC": "3 resultados",
+   "Web": "3 páginas leídas",
+   "Wikipedia (EN)": "2 resultados",
+   "Wikipedia (ES)": "1 resultado"
+  },
+  "title": "¿Por qué el hielo resbala?"
+ }
+]

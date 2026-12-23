@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Infited</title>
+<link rel="icon" href="/static/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/daily.css">
+<script type="importmap">{"imports": {"three": "/static/vendor/three.module.js", "three/examples/jsm/": "/static/vendor/jsm/", "postprocessing": "/static/vendor/postprocessing-vacio.js"}}</script>
+</head>
+<body data-day="{{ day }}" data-today="{{ today }}">
+<header class="bar">
+  <button class="mark" id="home" aria-label="Volver a la concha"><img src="/static/icono.svg" alt="" width="36" height="28"><span>infited</span></button>
+  <nav><a href="/investigar">Investigar</a><button id="close">Cerrar <kbd>Esc</kbd></button></nav>
+</header>
+
+<main>
+<section class="intro" id="intro">
+  <div class="shell" id="shell" aria-hidden="true"></div>
+  <div class="ask">
+    <p class="date" id="date"></p>
+    <h1 id="question">Un momento…</h1>
+    <p class="why" id="why"></p>
+    <div id="work" role="status" hidden></div>
+    <fieldset id="guess" hidden><legend id="guess-prompt"></legend><div id="options"></div></fieldset>
+    <button class="plain" id="skip" hidden>Entrar sin apostar</button>
+  </div>
+  <div class="days">
+    <button id="before" aria-label="Mes anterior">←</button>
+    <p id="month"></p>
+    <button id="after" aria-label="Mes siguiente">→</button>
+    <ol id="days"></ol>
+  </div>
+</section>
+
+<section class="stage" id="stage" hidden aria-label="Explicación en 3D">
+  <div class="view" id="view"></div>
+  <div class="caption"><p class="beat" id="beat"></p><p id="caption"></p></div>
+  <div class="panel">
+    <div class="params" id="params"></div>
+    <div class="play">
+      <button id="play" aria-label="Pausar"></button>
+      <div class="beats" id="beats"></div>
+      <button id="mute" aria-pressed="false">Voz</button>
+    </div>
+  </div>
+</section>
+
+<article class="read" id="read" hidden>
+  <div class="answer" id="answer" hidden></div>
+  <h2 class="title" id="title" tabindex="-1"></h2>
+  <div id="body"></div>
+  <section class="bridge"><h3>Y esto, ¿a mí qué?</h3><p id="bridge"></p></section>
+  <section id="papers-box"><h3>Para tirar del hilo</h3><ol class="papers" id="papers"></ol></section>
+  <section><h3>Lo que te preguntaré otro día</h3><div class="cards" id="cards"></div></section>
+  <section class="keep"><div><button id="keep">Me la quedo</button><p id="kept" role="status">Guarda en tu bóveda la nota, las tarjetas y los papers.</p></div></section>
+  <section class="next"><h3>Queda abierta</h3><p id="next"></p></section>
+  <footer><h3>Fuentes</h3><ol id="sources"></ol><p id="truth"></p></footer>
+</article>
+</main>
+<script type="module" src="/static/daily.js"></script>
+</body>
+</html>

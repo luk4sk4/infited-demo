@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Investigar · Infited</title>
+<link rel="icon" href="/static/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/daily.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="/hoy" style="text-decoration:none" aria-label="Volver a la nota de hoy"><img src="/static/icono.svg" alt="" width="36" height="28"><span>infited</span></a>
+  <nav><a href="/hoy">La nota de hoy</a></nav>
+</header>
+<main>
+<section class="search" id="search">
+  <h1>¿Qué quieres saber?</h1>
+  <form id="form">
+    <textarea id="question" rows="1" maxlength="500" required aria-label="Tu pregunta" placeholder="Escribe una pregunta concreta"></textarea>
+    <button class="go" id="submit">Investigar</button>
+  </form>
+  <p id="status" role="status"></p>
+  <ul class="tries" id="tries" hidden></ul>
+</section>
+<article class="read" id="result" hidden>
+  <h2 class="title" id="title" tabindex="-1"></h2>
+  <div id="audio"></div>
+  <div id="body"></div>
+  <section id="connections" hidden><h3>Se parece a</h3><ul id="related"></ul></section>
+  <footer><h3>Fuentes</h3><ol id="sources"></ol><p id="truth"></p></footer>
+</article>
+<section class="saved" id="saved" hidden><h2>Lo que ya has preguntado</h2><ul id="notes"></ul></section>
+</main>
+<script type="module" src="/static/investigar.js"></script>
+</body>
+</html>
