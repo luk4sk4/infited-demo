@@ -93,6 +93,13 @@ class Pages(unittest.TestCase):
             self.assertEqual(self.client.post(f"/api/dias/2026-12-23/{path}", headers={"Origin": "https://malo.example"}).status_code, 403)
         self.assertEqual(self.client.post("/api/dias/2020-01-01/preparar").status_code, 400)
 
+    def test_a_peek_the_night_before_does_not_spend_the_opening(self):
+        self.fill()
+        for now, seen in ((date(2026, 12, 22), False), (date(2026, 12, 23), True)):
+            with patch.object(daily, "today", return_value=now):
+                self.client.post("/api/dias/2026-12-23/abierta")
+            self.assertEqual(bool(self.daily.row("2026-12-23")["opened"]), seen)
+
     def test_a_working_scene_survives_a_failed_review(self):
         self.fill()
         note = {**self.daily.row("2026-12-23")["note"], "visual": "v"}

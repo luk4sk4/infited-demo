@@ -304,7 +304,8 @@ def register(app, daily):
 
     @app.post("/api/dias/<day>/abierta")
     def opened(day):
-        if not ready(day)["opened"]:
+        # Mirarla la víspera no cuenta: si no, al día siguiente ya no se abriría sola.
+        if not ready(day)["opened"] and parse(day) <= today():
             daily.write(day, opened=datetime.now().isoformat(timespec="seconds"))
         return jsonify(ok=True)
 

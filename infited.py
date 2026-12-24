@@ -67,7 +67,7 @@ def open_window(directory):
         edge = Path(base) / "Microsoft/Edge/Application/msedge.exe"
         if edge.is_file():
             subprocess.Popen([str(edge), f"--app={URL}/hoy?abrir=1", "--start-fullscreen", "--no-first-run",
-                              "--no-default-browser-check", "--disable-features=Translate,msEdgeTranslate", f"--user-data-dir={directory / 'ventana'}"])
+                              "--no-default-browser-check", "--disable-extensions", "--disable-features=Translate,msEdgeTranslate", f"--user-data-dir={directory / 'ventana'}"])
             return
     os.startfile(f"{URL}/hoy?abrir=1")
 
