@@ -15,6 +15,7 @@ from playwright.sync_api import expect, sync_playwright
 sys.path.insert(0, str(Path(__file__).parent))
 import serve  # noqa: E402
 
+expect.set_options(timeout=20_000)  # como lo demás: en GitHub el 3D lo dibuja el procesador y los 5 s de fábrica no llegan
 URL = f"http://localhost:4185{os.environ.get('BASE', '')}"
 
 
@@ -86,7 +87,7 @@ class Demo(unittest.TestCase):
 
     def test_captions_match_the_voices(self):
         """Los subtítulos cambian según `seconds`: si se regraba y no se apunta la duración nueva, se descuadran."""
-        page = self.open("/app/")
+        page = self.open("/app/investigar/")  # tiene las notas y no carga el 3D
         lengths = page.evaluate("""async (app) => Promise.all(Object.values(DEMO.notes).flatMap((note) => note.seconds.map((s, beat) => new Promise((done, fail) => {
             const audio = new Audio(`${app}/voz/${note.day}-${beat}.mp3`);
             audio.onloadedmetadata = () => done([`${note.day}-${beat}`, audio.duration, s.length, s.starts.length, note.beats[beat].turns.length]);
