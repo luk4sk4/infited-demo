@@ -35,6 +35,7 @@ class Pages(SimpleHTTPRequestHandler):
 
 class Server(ThreadingHTTPServer):
     allow_reuse_address = False  # en Windows dejaría abrir dos a la vez en el mismo puerto
+    request_queue_size = 128  # con 5, las que trae Python, un navegador pidiendo todo a la vez se queda sin escena
 
 
 def server():
