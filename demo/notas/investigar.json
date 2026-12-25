@@ -28,7 +28,41 @@
    "Wikipedia (EN)": "2 resultados",
    "Wikipedia (ES)": "nada"
   },
-  "title": "Cómo vuelve a casa una paloma mensajera"
+  "title": "Cómo vuelve a casa una paloma mensajera",
+  "turns": [
+   {
+    "speaker": 0,
+    "text": "Una paloma mensajera vuelve a casa combinando una orientación innata, heredada de la paloma bravía, con la experiencia. En trayectos cortos y conocidos se guía sobre todo por referencias visuales lejanas, como las cimas de las montañas."
+   },
+   {
+    "speaker": 1,
+    "text": "¿Y cómo se sabe eso? Porque suena muy bonito, pero ¿hay algún experimento que lo demuestre?"
+   },
+   {
+    "speaker": 0,
+    "text": "Sí. Soltaron palomas entrenadas desde una avioneta, por encima de una capa de niebla. Así no podían usar mapas locales ni olores, y la niebla tapaba las referencias del suelo."
+   },
+   {
+    "speaker": 1,
+    "text": "Y con la niebla tapándolo todo, ¿qué hicieron las pobres?"
+   },
+   {
+    "speaker": 0,
+    "text": "Se orientaron mal, volaron en trayectorias tortuosas, bajaron atravesando la niebla y solo avanzaron un cero coma uno por ciento de la distancia hacia casa. Luego esperaron a tener señales solares."
+   },
+   {
+    "speaker": 1,
+    "text": "Y cuando sí veían las montañas, supongo que la cosa cambió."
+   },
+   {
+    "speaker": 0,
+    "text": "Del todo. Con las cimas alpinas visibles mantuvieron el rumbo hacia casa y recorrieron el noventa y seis por ciento de la distancia, igual que las soltadas a nivel del suelo."
+   },
+   {
+    "speaker": 1,
+    "text": "Pero otras fuentes hablan de un sentido magnético. ¿Eso no cuenta?"
+   }
+  ]
  },
  {
   "answer": "El hielo resbala porque en su superficie hay una capa fina líquida o similar a un líquido, que hace que el contacto sea mucho más móvil que sobre un sólido rígido. Según una investigación reciente de la Universidad del Sarre (septiembre de 2025), esa capa no se debe a la presión ni a la fricción, como se enseñaba desde hace casi dos siglos. [1] [2]\n\nSegún esa investigación, el mecanismo son las interacciones entre los dipolos moleculares del hielo y los de la superficie en contacto (la suela de un zapato o un esquí). Estas fuerzas eléctricas microscópicas desordenan la estructura cristalina del hielo y forman una fina capa líquida, incluso a temperaturas cercanas al cero absoluto. Otro artículo divulgativo atribuye la resbaladicidad a moléculas «extra» en la superficie. [2] [3]\n\nLas explicaciones antiguas fallan. La de la presión se basa en que el agua es más densa que el hielo, por lo que la presión baja el punto de fusión. Sin embargo, un investigador del Instituto Max Planck sostiene que haría falta una presión inalcanzable, ni siquiera con un elefante sobre tacones. La de la fricción tampoco sirve, porque el hielo resbala también cuando uno está quieto. Además, un físico de la Universidad de Ámsterdam duda de que una simple capa de agua explique el efecto. [1] [3]\n\nLos límites de la evidencia: solo tengo extractos truncados. Del trabajo de Saarland solo dispongo de un resumen divulgativo, no del artículo completo. Los extractos tampoco aclaran el papel exacto de la capa líquida frente a las «moléculas extra». Las demás fuentes tratan de superficies antihielo y no responden a la pregunta. [2] [3]",
@@ -65,6 +99,40 @@
    "Wikipedia (EN)": "2 resultados",
    "Wikipedia (ES)": "1 resultado"
   },
-  "title": "¿Por qué el hielo resbala?"
+  "title": "¿Por qué el hielo resbala?",
+  "turns": [
+   {
+    "speaker": 0,
+    "text": "El hielo resbala porque en su superficie hay una capa finísima, líquida o parecida a un líquido, que hace el contacto mucho más móvil que sobre un sólido rígido."
+   },
+   {
+    "speaker": 1,
+    "text": "Pero eso lo explicaban con la presión, ¿no? Que al pisar, el hielo se derrite un poco bajo el zapato."
+   },
+   {
+    "speaker": 0,
+    "text": "Eso se enseñaba desde hace casi dos siglos. Pero una investigación reciente de la Universidad del Sarre dice que la capa no se debe ni a la presión ni a la fricción."
+   },
+   {
+    "speaker": 1,
+    "text": "Entonces, ¿qué la produce? Porque la presión sonaba bastante lógica."
+   },
+   {
+    "speaker": 0,
+    "text": "Según ese estudio, son fuerzas eléctricas microscópicas entre las moléculas del hielo y las de la suela o el esquí. Desordenan el cristal y forman la capa líquida."
+   },
+   {
+    "speaker": 1,
+    "text": "Y lo de la presión, ¿por qué falla? Yo pensaba que un tacón concentraba mucho peso."
+   },
+   {
+    "speaker": 0,
+    "text": "Un investigador del Instituto Max Planck dice que haría falta una presión inalcanzable, ni con un elefante sobre tacones. Y la fricción tampoco, porque resbala aunque estés quieto."
+   },
+   {
+    "speaker": 1,
+    "text": "Entonces está todo resuelto. Aunque supongo que quedan dudas, ¿no?"
+   }
+  ]
  }
 ]

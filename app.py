@@ -242,7 +242,7 @@ def render_audio(directory, note):
         voces.save(directory / "assets" / f"{note['id']}.wav", audio, rate)
     except Exception as error:
         logging.exception("Voces")
-        raise WorkError("No se han podido grabar las voces. ¿Está la GPU ocupada? Prueba otra vez en un rato.") from error
+        raise WorkError("No se han podido grabar las voces. ¿Hay internet? Prueba otra vez en un rato.") from error
 
 
 def create_app(data_dir=None, base_url=None):

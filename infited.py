@@ -20,7 +20,6 @@ from urllib.request import urlopen
 
 import waitress
 
-import voces
 from app import ROOT, create_app
 from daily import STEPS, today
 
@@ -84,8 +83,8 @@ def watch(daily):
                 open_window(daily.directory)
                 # Se da por vista al abrirla: aunque la cierres con Alt+F4, hoy no vuelve a salir sola.
                 daily.write(day, opened=datetime.now().isoformat(timespec="seconds"))
-            # Si las voces fallaron (la GPU ocupada, por ejemplo), se graban en cuanto se pueda.
-            if voces.available() and ready and not row["note"].get("seconds") and not row["opened"] and time.time() - tried.get("voces", 0) > RETRY:
+            # Si las voces fallaron (sin internet, por ejemplo), se graban en cuanto se pueda.
+            if ready and not row["note"].get("seconds") and not row["opened"] and time.time() - tried.get("voces", 0) > RETRY:
                 tried["voces"] = time.time()
                 daily.write(day, step=len(STEPS) - 1)
                 daily.prepare(day)

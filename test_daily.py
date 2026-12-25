@@ -1,5 +1,8 @@
 """La nota diaria, sin red, sin Claude y sin tocar la bóveda de verdad."""
 
+import asyncio
+import inspect
+import io
 import json
 import shutil
 import subprocess
@@ -7,8 +10,10 @@ import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
+import aiohttp
+import edge_tts
 import numpy as np
 import soundfile
 
@@ -186,30 +191,58 @@ class Keeping(unittest.TestCase):
         self.assertTrue(vault.keep(self.note, self.root)[1])
 
 
+def clip(*parts, rate=24000):
+    """Un audio como los del servicio: cada parte es (segundos, volumen)."""
+    out = io.BytesIO()
+    soundfile.write(out, np.concatenate([np.full(int(rate * seconds), loud) for seconds, loud in parts]), rate, format="WAV")
+    return out.getvalue()
+
 
 class Voices(unittest.TestCase):
-    def test_same_sound_is_not_a_bad_take(self):
-        self.assertGreater(voces.alike("Primero cede la que menos resiste.", "Primero sé de la que menos resiste."), voces.GOOD)
-        self.assertLess(voces.alike("El orden de cierre lo eliges tú.", "El orden de cielo lo eliges tú."), voces.GOOD)
+    def record(self, say):
+        turns = [{"speaker": 0, "text": "Hola."}, {"speaker": 1, "text": "¿Casi?"}]
+        with patch.object(voces, "say", say), patch.object(voces.asyncio, "sleep", AsyncMock()), patch.object(voces.log, "warning"):
+            return voces.record([turns, turns[:1]])
 
-    def test_a_bad_take_is_repeated_and_the_best_one_stays(self):
-        jobs = []
+    def test_silence_is_trimmed_and_every_turn_knows_when_it_starts(self):
+        async def say(turn):
+            return clip((0.25, 0), (1 + turn["speaker"], 0.1 + turn["speaker"] / 2), (0.95, 0))
 
-        def run(_python, script, *args):
-            if script == "grabar.py":
-                jobs.append(json.loads(Path(args[0]).read_text(encoding="utf-8")))
-                for item in jobs[-1]:
-                    soundfile.write(item["wav"], np.full(24000 * item["seed"], 0.1), 24000)
-            else:
-                Path(args[0]).write_text(json.dumps({w: "Hola a todos" if len(jobs) == 2 or "-0-1" in w else "otra cosa" for w in args[1:]}))
+        (audio, rate, starts), (_, _, alone) = self.record(say)
+        first, second = 0.04 + 1 + 0.125, 0.04 + 2 + 0.125
+        self.assertAlmostEqual(starts[1], first + 0.22, delta=0.02)
+        self.assertAlmostEqual(len(audio) / rate, first + 0.22 + second + 0.45, delta=0.03)
+        self.assertEqual((starts[0], alone), (0.0, [0.0]))
+        one, other = audio[rate // 2], audio[int((starts[1] + 1) * rate)]
+        self.assertAlmostEqual(one, other, places=3)  # las dos voces, al mismo volumen
 
-        turns = [{"speaker": 0, "text": "Hola a todos."}, {"speaker": 1, "text": "Hola a todos."}]
-        with patch.object(voces, "run", side_effect=run), patch.object(voces, "available", return_value=True), \
-                patch.object(voces, "EARS", Path(__file__)):
-            (audio, rate, starts), = voces.record([turns])
-        self.assertEqual([len(j) for j in jobs], [2, 1])
-        self.assertEqual(starts, [0.0, 1.22])
-        self.assertAlmostEqual(len(audio) / rate, 1 + 0.22 + 2 + 0.45, places=2)
+    def test_long_pauses_are_shortened_and_short_ones_stay(self):
+        x, rate = soundfile.read(io.BytesIO(clip((1, 0.1), (1.1, 0), (1, 0.1), (0.2, 0), (1, 0.1))), dtype="float32")
+        self.assertAlmostEqual(len(voces.tidy(x, rate)) / rate, 3 + voces.PAUSE + 0.2, delta=0.03)
+
+    def test_a_failure_is_retried_but_not_forever(self):
+        tries = []
+
+        async def say(turn):
+            tries.append(turn["text"])
+            if fails(len(tries)):
+                raise edge_tts.exceptions.NoAudioReceived("nada")
+            return clip((1, 0.1))
+
+        fails = lambda count: count == 1
+        self.assertEqual(len(self.record(say)), 2)
+        self.assertEqual(len(tries), 4)
+        fails = lambda count: True
+        with self.assertRaises(voces.VoiceError):
+            self.record(say)
+
+    def test_asks_for_the_clean_format(self):
+        sent = AsyncMock()
+        asyncio.run(voces._clearer(None, '"audio-24khz-48kbitrate-mono-mp3"', _send=sent))
+        sent.assert_awaited_once_with(None, '"audio-24khz-96kbitrate-mono-mp3"')
+        # Si edge-tts cambia por dentro, el cambio de formato dejaría de hacer efecto sin avisar.
+        self.assertIn('"audio-24khz-48kbitrate-mono-mp3"', inspect.getsource(edge_tts.communicate))
+        self.assertIs(aiohttp.ClientWebSocketResponse.send_str, voces._clearer)
 
 
 if __name__ == "__main__":

@@ -84,6 +84,19 @@ class Demo(unittest.TestCase):
         for note in json.loads((here / "notas/investigar.json").read_text(encoding="utf-8")):
             self.assertEqual(note["audio"], (here / f"voz/{note['id']}.mp3").is_file())
 
+    def test_captions_match_the_voices(self):
+        """Los subtítulos cambian según `seconds`: si se regraba y no se apunta la duración nueva, se descuadran."""
+        page = self.open("/app/")
+        lengths = page.evaluate("""async (app) => Promise.all(Object.values(DEMO.notes).flatMap((note) => note.seconds.map((s, beat) => new Promise((done, fail) => {
+            const audio = new Audio(`${app}/voz/${note.day}-${beat}.mp3`);
+            audio.onloadedmetadata = () => done([`${note.day}-${beat}`, audio.duration, s.length, s.starts.length, note.beats[beat].turns.length]);
+            audio.onerror = fail;
+        }))))""", f"{URL}/app")
+        self.assertGreater(len(lengths), 0)
+        for name, real, noted, starts, turns in lengths:
+            self.assertAlmostEqual(real, noted, delta=0.1, msg=name)
+            self.assertEqual(starts, turns, name)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -37,7 +37,7 @@
     }
     $env:Path = "$env:USERPROFILE\.local\bin;$env:Path"
 
-    Write-Step 'Preparando Infited (la primera vez tarda; con gráfica NVIDIA baja también las voces)'
+    Write-Step 'Preparando Infited (la primera vez tarda)'
     & powershell -NoProfile -ExecutionPolicy Bypass -File "$dir\start.ps1" -Install -Prepare
     if ($LASTEXITCODE -ne 0) { throw 'No se ha podido preparar Infited. El motivo está justo encima.' }
     Write-Host "`nInfited está en $dir. Para abrirlo, doble clic en INFITED.cmd." -ForegroundColor Green

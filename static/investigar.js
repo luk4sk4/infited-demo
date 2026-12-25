@@ -19,7 +19,7 @@ function audio(note) {
   if (note.audio) return $('audio').replaceChildren(el('audio', { controls: true, preload: 'none', src: path, ariaLabel: 'La nota, hablada' }));
   const button = el('button', { type: 'button', textContent: 'Escucharla a dos voces', onclick: async () => {
     button.disabled = true;
-    button.textContent = 'Grabando las voces, unos cinco minutos…';
+    button.textContent = 'Escribiendo y grabando la conversación…';
     try {
       const updated = await api(path, {});
       if (current?.id === note.id) audio(updated);

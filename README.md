@@ -14,7 +14,7 @@ La primera vez que usas el ordenador cada día, una nota nueva: una pregunta, tu
 
 - **Una nota al día.** Cinco días por semana sale de tus proyectos, clases, papers sin leer y tarjetas que fallas. Los otros dos, de un campo que no tocas nunca.
 - **Escenas 3D que calculan.** El código lo escribe Claude para cada nota, mira las capturas y lo corrige. Los deslizadores cambian la física de la escena.
-- **Dos voces en tu gráfica.** Lucía explica y Pablo pregunta. Son voces diseñadas, no son de nadie. Whisper escucha cada toma y se repite la que no diga lo que pone.
+- **Dos voces de España.** Ximena explica y Álvaro pregunta. Son las de Microsoft Edge, con [edge-tts](https://github.com/rany2/edge-tts): gratis, sin clave y sin gráfica.
 - **Citas comprobadas en código.** Una frase entre comillas solo se enseña si aparece letra a letra en el resumen del paper.
 - **«Me la quedo».** Solo entonces se guarda en tu carpeta de notas: la nota, sus tarjetas de repaso y sus papers, en Markdown para Obsidian.
 - **Investigar.** Tu pregunta, contestada en unos veinte segundos solo con lo que encuentra, y con cada párrafo citado.
@@ -29,7 +29,7 @@ irm https://raw.githubusercontent.com/luk4sk4/infited-demo/main/install.ps1 | ie
 
 Lo descarga en `Infited`, dentro de tu carpeta de usuario, e instala lo que falte: [uv](https://docs.astral.sh/uv/) (que trae Python) y [Claude Code](https://claude.com/claude-code). No pide permisos de administrador. La misma línea lo pone al día sin tocar tus notas. Para abrirlo otra vez, doble clic en `INFITED.cmd`.
 
-Usa tu suscripción de Claude, sin clave de API: ejecuta `claude auth login` una vez. Las voces piden una gráfica NVIDIA con 8 GB y unos 6 GB de disco; sin ella, las notas salen con subtítulos.
+Usa tu suscripción de Claude, sin clave de API: ejecuta `claude auth login` una vez. Las voces piden internet y las da un servicio no oficial de Microsoft; si no contesta, la nota sale con subtítulos y se graba después.
 
 Para que arranque con Windows y abra la nota la primera vez que uses el PC cada día, desde la carpeta de Infited:
 
@@ -63,7 +63,7 @@ infited.py    residente: sirve la web, prepara la nota y la abre (Flask, waitres
   daily.py    tema → webs y papers → texto → escena → voces; cada paso se guarda en SQLite
   app.py      «Investigar» y sus notas
   vault.py    leer tu carpeta y guardar lo que te quedas
-voces/        Qwen3-TTS graba y Whisper comprueba, en su propio entorno
+voces.py      las dos voces, con edge-tts
 static/       la interfaz: concha, plató y escenas con three.js, sin compilar nada
 demo/         la portada, las notas de ejemplo y el servidor simulado
 ```
@@ -86,7 +86,7 @@ GitHub Pages solo sirve archivos, así que `demo/mock.js` contesta dentro de la 
 
 ## Datos
 
-Tus notas están en `data/`, en tu ordenador. Salen de él las búsquedas, a los buscadores y catálogos de papers, y lo que lee Claude (el estado de tus proyectos, tus próximas clases, los papers sin leer y las tarjetas), a Anthropic por tu sesión. Las voces se graban en local. La demo no envía nada.
+Tus notas están en `data/`, en tu ordenador. Salen de él las búsquedas, a los buscadores y catálogos de papers, y lo que lee Claude (el estado de tus proyectos, tus próximas clases, los papers sin leer y las tarjetas), a Anthropic por tu sesión. El texto de la narración va a Microsoft, que lo convierte en voz. La demo no envía nada: sus voces ya están grabadas.
 
 El texto, la escena y las respuestas las escribe un modelo: pueden tener errores. Cada nota enlaza sus fuentes y dice qué está simplificado en la escena.
 
@@ -98,10 +98,11 @@ El texto, la escena y las respuestas las escribe un modelo: pueden tener errores
 .venv\Scripts\python.exe demo\build.py
 .venv\Scripts\python.exe -m unittest demo/test_demo.py
 .venv\Scripts\python.exe demo\serve.py   # la demo, en http://localhost:4185
+.venv\Scripts\python.exe demo\grabar.py  # solo si cambias los textos: regraba las voces (pide ffmpeg)
 ```
 
 ## Licencia
 
 [AGPL-3.0](LICENSE): puedes usarlo, cambiarlo y compartirlo; si publicas una versión tuya, o la ofreces por internet, comparte también su código.
 
-Las dependencias conservan las suyas: [three.js](https://github.com/mrdoob/three.js) (MIT) y [N8AO](https://github.com/N8python/n8ao) (CC0) van en `static/vendor`; Young Serif y Figtree tienen licencia SIL Open Font. [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) y Whisper se descargan aparte, con sus licencias.
+Las dependencias conservan las suyas: [three.js](https://github.com/mrdoob/three.js) (MIT) y [N8AO](https://github.com/N8python/n8ao) (CC0) van en `static/vendor`; Young Serif y Figtree tienen licencia SIL Open Font. [edge-tts](https://github.com/rany2/edge-tts) (LGPL-3.0) se instala aparte.
